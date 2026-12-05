@@ -114,9 +114,24 @@ RayPartTracer/
 The Quixel PBR utility is an optional companion tool, not a runtime dependency of
 RayPartTracer. You can ignore `integrations/` if your workflow does not use it.
 
-## Study the internals
+## Explore the internals
 
-The [System Deep Dives](docs/systems/00-READER-GUIDE.md) explain the implementation by subsystem: TraceCore, lighting and probes, PBR/textures, Actor workers, frame scheduling, denoising, still rendering, character compositing, and gameplay ray queries. Each chapter links its explanation to the source modules that implement it.
+Want to go beyond setup and API usage? The [System Deep Dives reader guide](docs/systems/00-READER-GUIDE.md) maps the runtime and suggests a reading order. Each chapter explains one part of the implementation and links to its source modules.
+
+| Topic | Deep dive |
+|---|---|
+| Runtime structure and module boundaries | [Runtime and module map](docs/systems/01-runtime-and-module-map.md) |
+| Ray evaluation, hits, and path samples | [Trace core](docs/systems/02-trace-core-and-ray-evaluation.md) |
+| Sun, emitters, and probe-assisted lighting | [Lighting and probe cache](docs/systems/03-lighting-and-probe-cache.md) |
+| Roblox materials, textures, and PBR maps | [Materials and textures](docs/systems/04-materials-and-textures.md) |
+| Actor workers and parallel execution | [Workers](docs/systems/05-workers-and-parallel-execution.md) |
+| Classic and Realtime modes, frame scheduling | [Render scheduling](docs/systems/06-classic-realtime-and-frame-scheduling.md) |
+| Progressive samples and image cleanup | [Denoising and accumulation](docs/systems/07-denoising-and-accumulation.md) |
+| Frozen-camera renders and image display | [Still rendering and output](docs/systems/08-still-render-and-image-output.md) |
+| Character rendering over the traced scene | [Foreground character layer](docs/systems/09-foreground-character-layer.md) |
+| Penetration, line of sight, and gameplay traces | [Ray-query utilities](docs/systems/10-ray-query-and-penetration.md) |
+
+For a guided route, start with the [module map](docs/systems/01-runtime-and-module-map.md), follow a pixel through [TraceCore](docs/systems/02-trace-core-and-ray-evaluation.md), then read [materials](docs/systems/04-materials-and-textures.md) and [lighting](docs/systems/03-lighting-and-probe-cache.md). Continue with [workers](docs/systems/05-workers-and-parallel-execution.md), [scheduling](docs/systems/06-classic-realtime-and-frame-scheduling.md), and the [output stages](docs/systems/07-denoising-and-accumulation.md). If you are here for gameplay queries, jump straight to [ray-query utilities](docs/systems/10-ray-query-and-penetration.md).
 
 ## License
 
