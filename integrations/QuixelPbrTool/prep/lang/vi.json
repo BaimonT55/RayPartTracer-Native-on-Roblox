@@ -1,0 +1,20 @@
+{
+  "api_prompt": "Khóa API Roblox Open Cloud (quyền 'Assets' Đọc+Ghi; https://create.roblox.com/dashboard/credentials)",
+  "ask_who": "Tải lên với tư cách [u]ser hay [g]roup?  (u/g): ",
+  "ask_group": "ID nhóm: ",
+  "ask_user": "ID người dùng của bạn (số trong liên kết hồ sơ): ",
+  "need_ids": "Cần có khóa API và ID người dùng hoặc ID nhóm.",
+  "mesh_none": "(không tìm thấy file .fbx cạnh các texture: hãy tự nhập mesh)",
+  "mesh_uploaded": "đã tải lên (Model asset {model_id})",
+  "nothing_yet": "chưa có gì",
+  "manual_steps": "TỰ LÀM TRONG STUDIO (không cần API)\nAsset: {asset}\nLý do có file này: {reason}\nĐã tải lên: {done}\n\n1. Studio > View > Asset Manager > Bulk Import. Chọn các ảnh này (nằm trong thư mục này):\n{images}\n2. Nhấp chuột phải từng ảnh đã nhập > Copy ID, rồi ghi số vào sau tên trong {asset}_ids.txt\n3. Mesh: Studio > Home > Import 3D  ->  {mesh_note}\n4. HOẶC (dễ): chọn các MeshPart, mở plugin \"Quixel PBR\", dán các dòng của {asset}_ids.txt vào ô dán,\n   bấm \"Fill fields from pasted lines\", rồi bấm \"APPLY typed IDs to selection\".\n   HOẶC: kéo {asset}_manual.rbxmx vào Studio, nhập ID vào thuộc tính SurfaceAppearance, rồi chọn thư mục\n   {asset}_PBR cùng với các MeshPart và bấm APPLY TEMPLATE.\n5. RayPartTracer: renderPbr = true (cùng với renderTextures) hoặc preset Ultra; bật Allow Mesh & Image APIs.\n",
+  "quota_title": "\n*** ĐẠT GIỚI HẠN TẢI LÊN (hoặc giới hạn tần suất chưa hết) ***",
+  "quota_limit": "Roblox cho phép 10 lượt tải lên mỗi tháng nếu chưa xác minh danh tính và 100 nếu đã xác minh (hướng dẫn Assets API).",
+  "quota_remember": "Các lượt tải đã xong được ghi nhớ: chạy lại sau và nó sẽ tiếp tục từ chỗ đã dừng.",
+  "manual_summary1": "\nVới {n} asset, thư mục trong *_ready có MANUAL_STEPS.txt, các ảnh, file .fbx và",
+  "manual_summary2": "một file .rbxmx mẫu, để bạn hoàn tất thủ công trong Studio (không cần API).",
+  "done1": "\nAsset đã xong: kéo file .rbxmx vào Roblox Studio. Nếu có mesh trong đó, plugin tự dựng mô hình;",
+  "done2": "nếu không có mesh, hãy chọn thư mục + các MeshPart của bạn rồi bấm 'APPLY TEMPLATE'.",
+  "done_err": "(Xong, nhưng có lỗi ở trên.)",
+  "done_ok": "(Xong.)"
+}

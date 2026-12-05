@@ -1,0 +1,20 @@
+{
+  "api_prompt": "Kunci API Roblox Open Cloud (izin 'Assets' Read+Write; https://create.roblox.com/dashboard/credentials)",
+  "ask_who": "Unggah sebagai [u]ser atau [g]rup?  (u/g): ",
+  "ask_group": "ID grup: ",
+  "ask_user": "ID user kamu (angka di tautan profilmu): ",
+  "need_ids": "Kunci API dan ID user / grup wajib diisi.",
+  "mesh_none": "(tidak ada .fbx di samping tekstur: impor mesh secara manual)",
+  "mesh_uploaded": "sudah diunggah (Model asset {model_id})",
+  "nothing_yet": "belum ada",
+  "manual_steps": "LAKUKAN MANUAL DI STUDIO (tanpa API)\nAsset: {asset}\nAlasan file ini dibuat: {reason}\nSudah diunggah: {done}\n\n1. Studio > View > Asset Manager > Bulk Import. Pilih gambar-gambar ini (ada di folder ini):\n{images}\n2. Klik kanan tiap gambar yang diimpor > Copy ID, lalu tulis angkanya setelah nama di {asset}_ids.txt\n3. Mesh: Studio > Home > Import 3D  ->  {mesh_note}\n4. ATAU (mudah): pilih MeshPart, buka plugin \"Quixel PBR\", tempel baris dari {asset}_ids.txt ke kotak tempel,\n   tekan \"Fill fields from pasted lines\", lalu \"APPLY typed IDs to selection\".\n   ATAU: seret {asset}_manual.rbxmx ke Studio, ketik ID ke properti SurfaceAppearance, lalu pilih folder\n   {asset}_PBR bersama MeshPart dan tekan APPLY TEMPLATE.\n5. RayPartTracer: renderPbr = true (dengan renderTextures) atau preset Ultra; aktifkan Allow Mesh & Image APIs.\n",
+  "quota_title": "\n*** BATAS UNGGAHAN (atau batas laju yang tidak hilang) ***",
+  "quota_limit": "Roblox mengizinkan 10 unggahan per bulan tanpa verifikasi ID dan 100 dengan verifikasi (panduan Assets API).",
+  "quota_remember": "Unggahan yang sudah selesai diingat: jalankan lagi nanti dan akan lanjut dari tempat berhenti.",
+  "manual_summary1": "\nUntuk {n} asset, folder di dalam *_ready berisi MANUAL_STEPS.txt, gambar, .fbx, dan",
+  "manual_summary2": "template .rbxmx, sehingga bisa diselesaikan manual di Studio (tanpa API).",
+  "done1": "\nAsset selesai: seret .rbxmx ke Roblox Studio. Jika ada mesh di dalamnya, plugin membangun modelnya sendiri;",
+  "done2": "tanpa mesh, pilih folder + MeshPart-mu lalu tekan 'APPLY TEMPLATE'.",
+  "done_err": "(Selesai, tetapi ada error di atas.)",
+  "done_ok": "(Selesai.)"
+}

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Python static checks
+        run: |
+          python3 tools/check_locals.py
+          python3 tools/check_settings.py
+          python3 tools/check_worker_modules.py
+
+      - name: Download Luau CLI tools
+        run: |
+          mkdir -p luau-bin
+          curl -fsSL -o luau-ubuntu.zip https://github.com/luau-lang/luau/releases/latest/download/luau-ubuntu.zip
+          unzip -q luau-ubuntu.zip -d luau-bin
+          chmod +x luau-bin/luau luau-bin/luau-compile luau-bin/luau-ast
+
+      - name: Run full Luau validation suite
+        run: python3 tools/run_all.py ./luau-bin

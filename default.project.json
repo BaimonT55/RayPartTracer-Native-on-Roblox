@@ -1,0 +1,11 @@
+{
+  "name": "RayPartTracer",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "RayPartTracer": {
+        "$path": "src/RayPartTracer"
+      }
+    }
+  }
+}

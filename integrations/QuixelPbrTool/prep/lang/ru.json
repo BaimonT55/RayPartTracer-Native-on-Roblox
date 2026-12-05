@@ -1,0 +1,20 @@
+{
+  "api_prompt": "Ключ API Roblox Open Cloud (разрешение 'Assets' Чтение+Запись; https://create.roblox.com/dashboard/credentials)",
+  "ask_who": "Загружать от имени [u]пользователя или [g]руппы?  (u/g): ",
+  "ask_group": "ID группы: ",
+  "ask_user": "Ваш ID пользователя (число в ссылке на ваш профиль): ",
+  "need_ids": "Нужны ключ API и ID пользователя или группы.",
+  "mesh_none": "(рядом с текстурами нет файла .fbx: импортируйте меш вручную)",
+  "mesh_uploaded": "уже загружен (Model asset {model_id})",
+  "nothing_yet": "пока ничего",
+  "manual_steps": "СДЕЛАЙТЕ ВРУЧНУЮ В STUDIO (API не нужен)\nAsset: {asset}\nПочему появился этот файл: {reason}\nУже загружено: {done}\n\n1. Studio > View > Asset Manager > Bulk Import. Выберите эти изображения (они лежат в этой папке):\n{images}\n2. Щёлкните правой кнопкой по каждому импортированному изображению > Copy ID и впишите число после имени в {asset}_ids.txt\n3. Меш: Studio > Home > Import 3D  ->  {mesh_note}\n4. ЛИБО (просто): выберите MeshPart, откройте плагин \"Quixel PBR\", вставьте строки из {asset}_ids.txt в поле вставки,\n   нажмите \"Fill fields from pasted lines\", затем \"APPLY typed IDs to selection\".\n   ЛИБО: перетащите {asset}_manual.rbxmx в Studio, впишите ID в свойства SurfaceAppearance, затем выберите папку\n   {asset}_PBR вместе с MeshPart и нажмите APPLY TEMPLATE.\n5. RayPartTracer: renderPbr = true (вместе с renderTextures) или пресет Ultra; включите Allow Mesh & Image APIs.\n",
+  "quota_title": "\n*** ЛИМИТ ЗАГРУЗКИ (или ограничение частоты, которое не прошло) ***",
+  "quota_limit": "Roblox разрешает 10 загрузок в месяц без подтверждения личности и 100 с подтверждением (руководство по Assets API).",
+  "quota_remember": "Завершённые загрузки запоминаются: запустите снова позже, и работа продолжится с того места, где остановилась.",
+  "manual_summary1": "\nДля {n} asset папка внутри *_ready содержит MANUAL_STEPS.txt, изображения, .fbx и",
+  "manual_summary2": "шаблон .rbxmx, чтобы вы могли закончить вручную в Studio (без API).",
+  "done1": "\nГотовые asset: перетащите .rbxmx в Roblox Studio. Если в нём есть меш, плагин соберёт модель сам;",
+  "done2": "без меша выберите папку + свои MeshPart и нажмите 'APPLY TEMPLATE'.",
+  "done_err": "(Готово, но выше есть ошибки.)",
+  "done_ok": "(Готово.)"
+}

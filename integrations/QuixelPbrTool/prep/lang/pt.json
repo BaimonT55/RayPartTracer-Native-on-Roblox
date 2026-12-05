@@ -1,0 +1,20 @@
+{
+  "api_prompt": "Chave de API do Roblox Open Cloud (permissão 'Assets' Leitura+Escrita; https://create.roblox.com/dashboard/credentials)",
+  "ask_who": "Enviar como [u]suário ou [g]rupo?  (u/g): ",
+  "ask_group": "ID do grupo: ",
+  "ask_user": "Seu ID de usuário (o número no link do seu perfil): ",
+  "need_ids": "A chave de API e o ID de usuário ou de grupo são obrigatórios.",
+  "mesh_none": "(nenhum .fbx foi encontrado junto das texturas: importe sua malha manualmente)",
+  "mesh_uploaded": "já enviada (Model asset {model_id})",
+  "nothing_yet": "nada ainda",
+  "manual_steps": "FAÇA MANUALMENTE NO STUDIO (a API não é necessária)\nAsset: {asset}\nPor que este arquivo existe: {reason}\nJá enviado: {done}\n\n1. Studio > View > Asset Manager > Bulk Import. Escolha estas imagens (estão nesta pasta):\n{images}\n2. Clique com o botão direito em cada imagem importada > Copy ID e escreva o número depois do nome em {asset}_ids.txt\n3. Malha: Studio > Home > Import 3D  ->  {mesh_note}\n4. OU (fácil): selecione os MeshPart, abra o plugin \"Quixel PBR\", cole as linhas de {asset}_ids.txt na caixa de\n   colagem, clique em \"Fill fields from pasted lines\" e depois em \"APPLY typed IDs to selection\".\n   OU: arraste {asset}_manual.rbxmx para o Studio, digite os IDs nas propriedades do SurfaceAppearance, selecione a\n   pasta {asset}_PBR junto com os MeshPart e clique em APPLY TEMPLATE.\n5. RayPartTracer: renderPbr = true (com renderTextures) ou o preset Ultra; ative Allow Mesh & Image APIs.\n",
+  "quota_title": "\n*** LIMITE DE ENVIO (ou um limite de frequência que não passou) ***",
+  "quota_limit": "O Roblox permite 10 envios por mês sem verificação de identidade e 100 com verificação (guia da Assets API).",
+  "quota_remember": "Os envios concluídos são lembrados: execute de novo mais tarde e ele continua de onde parou.",
+  "manual_summary1": "\nPara {n} asset(s), a pasta dentro de *_ready contém MANUAL_STEPS.txt, as imagens, o .fbx e",
+  "manual_summary2": "um .rbxmx modelo, para você terminar manualmente no Studio (sem API).",
+  "done1": "\nAssets concluídos: arraste o .rbxmx para o Roblox Studio. Se houver malha, o plugin monta o modelo sozinho;",
+  "done2": "sem malha, selecione a pasta + seus MeshPart e clique em 'APPLY TEMPLATE'.",
+  "done_err": "(Concluído com erros acima.)",
+  "done_ok": "(Concluído.)"
+}

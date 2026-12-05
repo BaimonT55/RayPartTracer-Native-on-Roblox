@@ -1,0 +1,20 @@
+{
+  "api_prompt": "Clé API Roblox Open Cloud (permission 'Assets' Lecture+Écriture ; https://create.roblox.com/dashboard/credentials)",
+  "ask_who": "Téléverser en tant qu'[u]tilisateur ou que [g]roupe ?  (u/g) : ",
+  "ask_group": "ID du groupe : ",
+  "ask_user": "Votre ID utilisateur (le nombre dans le lien de votre profil) : ",
+  "need_ids": "La clé API et l'ID d'utilisateur ou de groupe sont obligatoires.",
+  "mesh_none": "(aucun .fbx trouvé à côté des textures : importez votre maillage à la main)",
+  "mesh_uploaded": "déjà téléversé (Model asset {model_id})",
+  "nothing_yet": "rien pour l'instant",
+  "manual_steps": "À FAIRE À LA MAIN DANS STUDIO (l'API n'est pas nécessaire)\nAsset : {asset}\nPourquoi ce fichier existe : {reason}\nDéjà téléversé : {done}\n\n1. Studio > View > Asset Manager > Bulk Import. Choisissez ces images (dans ce dossier) :\n{images}\n2. Clic droit sur chaque image importée > Copy ID, puis écrivez le nombre après le nom dans {asset}_ids.txt\n3. Maillage : Studio > Home > Import 3D  ->  {mesh_note}\n4. SOIT (facile) : sélectionnez les MeshPart, ouvrez le plugin \"Quixel PBR\", collez les lignes de {asset}_ids.txt dans la\n   zone de collage, cliquez sur \"Fill fields from pasted lines\", puis sur \"APPLY typed IDs to selection\".\n   SOIT : faites glisser {asset}_manual.rbxmx dans Studio, saisissez les ID dans les propriétés du SurfaceAppearance, puis\n   sélectionnez le dossier {asset}_PBR avec les MeshPart et cliquez sur APPLY TEMPLATE.\n5. RayPartTracer : renderPbr = true (avec renderTextures) ou le préréglage Ultra ; activez Allow Mesh & Image APIs.\n",
+  "quota_title": "\n*** LIMITE DE TÉLÉVERSEMENT (ou limite de fréquence qui ne s'est pas levée) ***",
+  "quota_limit": "Roblox autorise 10 téléversements par mois sans vérification d'identité et 100 avec (guide de l'Assets API).",
+  "quota_remember": "Les téléversements terminés sont mémorisés : relancez plus tard et le travail reprend là où il s'est arrêté.",
+  "manual_summary1": "\nPour {n} asset(s), le dossier dans *_ready contient MANUAL_STEPS.txt, les images, le .fbx et",
+  "manual_summary2": "un .rbxmx modèle, pour terminer à la main dans Studio (sans API).",
+  "done1": "\nAssets terminés : faites glisser le .rbxmx dans Roblox Studio. S'il contient un maillage, le plugin construit le modèle seul ;",
+  "done2": "sans maillage, sélectionnez le dossier + vos MeshPart et cliquez sur 'APPLY TEMPLATE'.",
+  "done_err": "(Terminé avec des erreurs ci-dessus.)",
+  "done_ok": "(Terminé.)"
+}

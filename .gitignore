@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Roblox place files built by Rojo
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+!QuixelPbrTool/**/*.rbxmx
+
+# Python
+__pycache__/
+*.pyc
+
+# Quixel tool output and local secrets
+QuixelPbrTool/prep/out/
+*_plugin/
+.env
+*.key
+
+# Editors
+.vscode/
+.idea/

@@ -1,0 +1,20 @@
+{
+  "api_prompt": "Roblox-Open-Cloud-API-Schlüssel (Berechtigung 'Assets' Lesen+Schreiben; https://create.roblox.com/dashboard/credentials)",
+  "ask_who": "Als [u]ser oder als [g]ruppe hochladen?  (u/g): ",
+  "ask_group": "Gruppen-ID: ",
+  "ask_user": "Deine Benutzer-ID (die Zahl im Link zu deinem Profil): ",
+  "need_ids": "API-Schlüssel und Benutzer- oder Gruppen-ID sind erforderlich.",
+  "mesh_none": "(neben den Texturen wurde keine .fbx gefunden: Mesh von Hand importieren)",
+  "mesh_uploaded": "bereits hochgeladen (Model asset {model_id})",
+  "nothing_yet": "noch nichts",
+  "manual_steps": "VON HAND IN STUDIO ERLEDIGEN (keine API nötig)\nAsset: {asset}\nWarum es diese Datei gibt: {reason}\nBereits hochgeladen: {done}\n\n1. Studio > View > Asset Manager > Bulk Import. Wähle diese Bilder (in diesem Ordner):\n{images}\n2. Rechtsklick auf jedes importierte Bild > Copy ID und die Zahl hinter den Namen in {asset}_ids.txt schreiben\n3. Mesh: Studio > Home > Import 3D  ->  {mesh_note}\n4. ENTWEDER (einfach): MeshPart(s) auswählen, das Plugin \"Quixel PBR\" öffnen, die Zeilen aus {asset}_ids.txt in das\n   Einfügefeld einfügen, \"Fill fields from pasted lines\" und dann \"APPLY typed IDs to selection\" drücken.\n   ODER: {asset}_manual.rbxmx in Studio ziehen, die IDs in die SurfaceAppearance-Eigenschaften eintragen, dann den\n   Ordner {asset}_PBR zusammen mit den MeshParts auswählen und APPLY TEMPLATE drücken.\n5. RayPartTracer: renderPbr = true (mit renderTextures) oder die Voreinstellung Ultra; Allow Mesh & Image APIs aktivieren.\n",
+  "quota_title": "\n*** UPLOAD-LIMIT (oder ein Ratenlimit, das nicht verschwunden ist) ***",
+  "quota_limit": "Roblox erlaubt 10 Uploads pro Monat ohne Identitätsprüfung und 100 mit Prüfung (Assets-API-Leitfaden).",
+  "quota_remember": "Abgeschlossene Uploads werden gemerkt: Starte es später erneut, dann geht es dort weiter, wo es gestoppt hat.",
+  "manual_summary1": "\nFür {n} Asset(s) enthält der Ordner in *_ready die MANUAL_STEPS.txt, die Bilder, die .fbx und",
+  "manual_summary2": "eine .rbxmx-Vorlage, damit du sie in Studio von Hand fertigstellen kannst (ohne API).",
+  "done1": "\nFertige Assets: Ziehe die .rbxmx in Roblox Studio. Ist ein Mesh enthalten, baut das Plugin das Modell selbst;",
+  "done2": "ohne Mesh wähle den Ordner + deine MeshParts und drücke 'APPLY TEMPLATE'.",
+  "done_err": "(Fertig, aber oben sind Fehler aufgetreten.)",
+  "done_ok": "(Fertig.)"
+}

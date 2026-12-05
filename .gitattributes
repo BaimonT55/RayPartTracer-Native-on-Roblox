@@ -1,0 +1,5 @@
+* text=auto
+*.png binary
+*.pdf binary
+*.bat text eol=crlf
+*.lua text eol=lf
