@@ -357,4 +357,23 @@ function Pbr.SmoothShadow(origin: Vector3, sunDir: Vector3, sunRadius: number, s
 	return lit / n
 end
 
+-- Mean RGB contribution across the sampled sun disc. The callback returns the colour that
+-- reaches the point along each sampled direction (zero when blocked).
+function Pbr.SmoothShadowRGB(origin: Vector3, sunDir: Vector3, sunRadius: number, samples: number, distance: number, cast: (Vector3, Vector3) -> Vector3, rand: (() -> number)?, T: Vector3?, B: Vector3?): Vector3
+	local n = math.max(1, math.floor(samples))
+	if sunRadius <= 0 and n > 1 then
+		n = 1 -- a point sun: every ray is the same ray
+	end
+	local t, b = T, B
+	if t == nil or b == nil then
+		t, b = Pbr.SunBasis(sunDir)
+	end
+	local sum = Vector3.zero
+	for i = 0, n - 1 do
+		local dir = sunSampleDir(sunDir, t :: Vector3, b :: Vector3, sunRadius, i, n, rand)
+		sum += cast(origin, dir * distance)
+	end
+	return sum / n
+end
+
 return Pbr
