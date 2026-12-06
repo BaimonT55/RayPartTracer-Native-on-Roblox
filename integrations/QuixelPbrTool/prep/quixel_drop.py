@@ -91,7 +91,7 @@ STRINGS = {
     "mesh_none": "(no .fbx was found next to the textures: import your mesh by hand)",
     "mesh_uploaded": "already uploaded (Model asset {model_id})",
     "nothing_yet": "nothing yet",
-    "manual_steps": "DO IT BY HAND IN STUDIO (no API needed)\nAsset: {asset}\nWhy this file exists: {reason}\nAlready uploaded: {done}\n\n1. Studio > View > Asset Manager > Bulk Import. Pick these images (in this folder):\n{images}\n2. Right-click each imported image > Copy ID, and write the number after the name in {asset}_ids.txt\n3. Mesh: Studio > Home > Import 3D  ->  {mesh_note}\n4. EITHER (easy): select the MeshPart(s), open the \"Quixel PBR\" plugin, paste the lines of {asset}_ids.txt into the\n   paste box, press \"Fill fields from pasted lines\", then \"APPLY typed IDs to selection\".\n   OR: drag {asset}_manual.rbxmx into Studio, type the IDs into the SurfaceAppearance properties, then select the\n   {asset}_PBR folder together with the MeshParts and press APPLY TEMPLATE.\n5. RayPartTracer: renderPbr = true (with renderTextures) or preset Ultra; Allow Mesh & Image APIs on.\n",
+    "manual_steps": "DO IT BY HAND IN STUDIO (no API needed)\nAsset: {asset}\nWhy this file exists: {reason}\nAlready uploaded: {done}\n\n1. Studio > View > Asset Manager > Bulk Import. Pick these images (in this folder):\n{images}\n2. Right-click each imported image > Copy ID, and write the number after the name in {asset}_ids.txt\n3. Mesh: Studio > Home > Import 3D  ->  {mesh_note}\n4. EITHER (easy): select the MeshPart(s), open the \"Quixel PBR\" plugin, paste the lines of {asset}_ids.txt into the\n   paste box, press \"Fill fields from pasted lines\", then \"APPLY typed IDs to selection\".\n   OR: drag {asset}_manual.rbxmx into Studio, type the IDs into the SurfaceAppearance properties, then select the\n   {asset}_PBR folder together with the MeshParts and press APPLY TEMPLATE.\n5. RayPartTracer: set renderPbr = true (with renderTextures = true); enable Mesh / Image APIs when Roblox requires it.\n",
     "quota_title": "\n*** UPLOAD LIMIT (or a rate limit that did not clear) ***",
     "quota_limit": "Roblox upload quotas and eligibility can change. Check the current Assets API documentation and Creator Dashboard for the limits that apply to your account.",
     "quota_remember": "Finished uploads are remembered: run this again later and it continues where it stopped.",
@@ -563,8 +563,8 @@ def main() -> int:
             cfg = get_config()
             cache = load_json(CACHE_PATH, {})
             if total > 10 and not args.yes:
-                print(f"\nThis needs up to {total} uploads. Roblox allows 10 uploads a month without ID verification "
-                      f"and 100 with it (see the Assets API usage guide). Already uploaded files are not sent again.")
+                print(f"\nThis needs up to {total} uploads. Roblox upload quotas and eligibility depend on current Roblox rules and your account. "
+                      f"Check the Creator Dashboard if an upload is refused. Already uploaded files are not sent again.")
                 answer = input("Continue? (y = upload, m = only write the folder to finish by hand, n = stop): ").strip().lower()
                 if answer in ("m", "manual"):
                     upload = False
