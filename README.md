@@ -60,6 +60,7 @@ The repository contains exactly one end-to-end example: [Reflective Room](exampl
 - [Development and Testing](docs/DEVELOPMENT_AND_TESTING.md) — authorship disclosure, checks run, and remaining validation.
 - [Roblox Usage Guide](docs/ROBLOX_USAGE.md) — practical LocalScript integration, still rendering, ray queries, and runtime stats.
 - [Performance Benchmarks](docs/BENCHMARKS.md) — reproducible worker-scaling tests, measurement rules, and result reporting.
+- [Release Process](docs/RELEASING.md) — semantic versioning, release checklist, and tag policy.
 
 ## Development and validation
 
