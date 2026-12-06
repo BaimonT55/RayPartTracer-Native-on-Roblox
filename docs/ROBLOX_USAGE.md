@@ -5,12 +5,12 @@ RayPartTracer has two separate use cases: drawing a ray-traced image on the loca
 ## 1. Install and enable image rendering
 
 1. Build with Rojo using `default.project.json`, or copy `src/RayPartTracer` into `ReplicatedStorage` as a ModuleScript named `RayPartTracer`.
-2. For published experiences, Roblox disables EditableImage / EditableMesh APIs by default. In Studio, open **Game Settings / Experience Settings → Security** and enable **Allow Mesh & Image APIs**. The Creator Dashboard exposes the corresponding **Enable Mesh / Image APIs** setting.
-3. Roblox may apply account and experience eligibility requirements, including age/identity verification, before allowing the setting to be enabled. Check the current eligibility status shown in Creator Dashboard. For a group-owned experience, make sure the group owner and experience permissions meet Roblox's current requirements.
-4. Use assets that the experience is allowed to access. For EditableImage / EditableMesh loading, Roblox requires the asset to be owned by or explicitly shared with the experience owner, Studio user, or relevant player/group role, as applicable.
+2. For published experiences, EditableImage / EditableMesh APIs are disabled by default. In Studio, open **Experience Settings → Security** and enable **Allow Mesh & Image APIs**. In Creator Dashboard, the corresponding setting is **Enable Mesh / Image APIs**.
+3. Roblox may restrict access based on the experience, creator permissions, or current platform eligibility. Follow the eligibility message shown in Studio or Creator Dashboard; do not assume the setting is available to every account.
+4. Only load assets the experience is permitted to access. Roblox checks ownership or explicit sharing permissions for editable image and mesh assets; the exact permitted owner can depend on whether the call is made in Studio, on the client, or by a group-owned experience.
 5. Put renderer startup code in `StarterPlayerScripts` as a LocalScript. The screen renderer is client-only.
 
-These controls and eligibility rules can change. Check the current [EditableImage documentation](https://create.roblox.com/docs/reference/engine/classes/EditableImage) and [EditableMesh documentation](https://create.roblox.com/docs/reference/engine/classes/EditableMesh) before publishing.
+Roblox can change API eligibility and permissions. Before publishing, check the current [EditableImage documentation](https://create.roblox.com/docs/reference/engine/classes/EditableImage), [EditableMesh documentation](https://create.roblox.com/docs/reference/engine/classes/EditableMesh), and [AssetService documentation](https://create.roblox.com/docs/reference/engine/classes/AssetService). EditableImage has strict client-side memory budgets; creation can fail when the device budget is exhausted, and only one displayed EditableImage can be updated per frame.
 
 ## 2. Start realtime path tracing
 
@@ -23,7 +23,6 @@ local RPT = require(ReplicatedStorage:WaitForChild("RayPartTracer"))
 print("RayPartTracer", RPT.GetVersion())
 
 RPT.SetConfig({
-    renderMode = "PathTracing",
     renderEngine = "Realtime",
     renderSize = 240,
     renderBounces = 3,
@@ -34,9 +33,11 @@ RPT.SetConfig({
     renderDenoise = true,
     renderDenoiseMode = "SVGF",
 })
+
+RPT.SetRenderMode("PathTracing")
 ```
 
-Setting `renderMode` in `SetConfig` is sufficient to select the mode. If you prefer to change only the mode later, call `RPT.SetRenderMode("PathTracing")` instead; do not set the same mode through both calls.
+This example selects the mode once with `SetRenderMode`. Alternatively, set `renderMode = "PathTracing"` inside `SetConfig` and omit the `SetRenderMode` call; there is no need to do both.
 
 A 240-pixel output is a deliberately small starting point. It does not imply a particular FPS or render time. Device CPU capacity, viewport, scene geometry, texture/PBR reads, lighting, sample count, and worker count all affect performance. Start modestly and use `GetStats()` plus the [benchmark guide](BENCHMARKS.md) on the target device.
 
@@ -53,7 +54,6 @@ while RPT.GetStillPhase() ~= "done" do
     task.wait(0.25)
 end
 
--- Keep the still visible until you explicitly leave still mode.
 -- RPT.ExitStill()
 ```
 
