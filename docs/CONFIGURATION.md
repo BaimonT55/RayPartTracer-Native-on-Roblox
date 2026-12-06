@@ -35,7 +35,7 @@ Reference for the current `src/RayPartTracer/Config.lua` defaults. The source co
 | Setting | Default | Range | Meaning |
 |---|---|---|---|
 | `renderMode` | `"Default"` |  | 1 = Roblox default engine |
-| `renderSize` | `160` | >= 16 |  |
+| `renderSize` | `160` | >= 16 | Pixels along the longer side of the output image; the other side follows the viewport aspect ratio. The renderer caps the effective image size at 1024 pixels. |
 | `renderBounces` | `3` | 0 .. 16 |  |
 | `renderMaxSamples` | `256` | >= 1 |  |
 | `renderBudgetMs` | `6` | 0.5 .. 60 |  |
