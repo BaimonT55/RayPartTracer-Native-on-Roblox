@@ -3,7 +3,7 @@
 ## Platform dependencies
 
 - Rendering runs on the client and consumes that player's CPU and memory budget.
-- EditableImage availability and limits are controlled by Roblox and may change.
+- Published experiences have EditableImage / EditableMesh access disabled by default. Enable the Mesh / Image APIs in the experience's Security settings only when the Creator Dashboard shows the experience/account is eligible. Roblox may require age or identity verification; requirements and labels can change. For asset-backed EditableImage / EditableMesh loading, the asset must be owned by or explicitly shared with the experience owner, Studio user, or applicable player/group role. See the current [EditableImage](https://create.roblox.com/docs/reference/engine/classes/EditableImage) and [EditableMesh](https://create.roblox.com/docs/reference/engine/classes/EditableMesh) documentation.
 - Worker Actors provide parallel execution, but performance varies by device, available cores, scene complexity, and worker count.
 - Texture and PBR paths increase memory use because image data and PBR mipmaps are copied or retained per worker (as an optional approach when scaling to large scenes, read-only texture and PBR mipmap data could be kept in a `SharedTable` instead of per-worker buffer copies).
 - Large image sizes, high sample counts, high bounce counts, dense fog, many lights, and expensive denoisers can substantially increase render time.
