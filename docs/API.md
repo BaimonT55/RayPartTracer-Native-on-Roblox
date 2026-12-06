@@ -67,8 +67,9 @@ RPT.SetConfig({
     renderMaxSamples = 128,
     renderWorkers = 4,
 })
-RPT.SetRenderMode("PathTracing")
 ```
+
+Setting `renderMode` in `SetConfig` selects the renderer mode. Alternatively, omit `renderMode` from the config table and call `RPT.SetRenderMode("PathTracing")` once when you want to switch modes.
 
 ## Trace data contract
 
