@@ -58,6 +58,8 @@ The repository contains exactly one end-to-end example: [Reflective Room](exampl
 - [Rendering Pipeline](docs/RENDERING_PIPELINE.md) — ray/path tracing, materials, lighting, denoising, and image output.
 - [Limitations and Validation](docs/LIMITATIONS.md) — platform requirements, performance considerations, and what has not been verified.
 - [Development and Testing](docs/DEVELOPMENT_AND_TESTING.md) — authorship disclosure, checks run, and remaining validation.
+- [Roblox Usage Guide](docs/ROBLOX_USAGE.md) — practical LocalScript integration, still rendering, ray queries, and runtime stats.
+- [Performance Benchmarks](docs/BENCHMARKS.md) — reproducible worker-scaling tests, measurement rules, and result reporting.
 
 ## Development and validation
 
